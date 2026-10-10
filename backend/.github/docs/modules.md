@@ -115,11 +115,26 @@
 
 ## Budgets
 
-- [ ] Create monthly budget
-- [ ] Set category limits
-- [ ] View budget progress
-- [ ] Compare planned and actual spending
-- [ ] Enforce one budget per Space and month
+- [x] Create monthly budget
+  - [x] `POST /api/budgets` with `spaceId`, `month`, `year`, and optional `categories`
+  - Category allocations use `{ categoryId, amount }` with decimal-string amounts.
+  - Budget and allocations are created atomically.
+- [x] List monthly budgets
+  - [x] `GET /api/budgets?spaceId=:spaceId`
+  - Optional month/year filters and bounded pagination.
+- [x] Set category limits
+  - [x] `PATCH /api/budgets/:id` with `categories`
+  - Replaces all allocations atomically; an empty array clears limits.
+  - Categories must be unique and belong to the budget's space.
+- [x] View budget progress
+  - [x] `GET /api/budgets/:id`
+  - Returns category limits, spent amounts, and remaining amounts as exact decimals.
+- [x] Compare planned and actual spending
+  - Counts only expenses matching the space, category, month, and year across the space's accounts.
+  - Overspending produces a negative remaining amount.
+- [x] Enforce one budget per Space and month
+  - Duplicate creates, including concurrent inserts, return `409 Conflict`.
+  - All endpoints require authentication and space membership.
 
 ## Savings Goals
 

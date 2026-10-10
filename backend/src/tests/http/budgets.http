@@ -1,0 +1,41 @@
+@baseUrl = http://localhost:3000/api
+@token = REPLACE_WITH_ACCESS_TOKEN
+@spaceId = 1
+@categoryId = 1
+@budgetId = 1
+
+### Create monthly budget with category limits
+POST {{baseUrl}}/budgets
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "spaceId": {{spaceId}},
+  "month": 10,
+  "year": 2026,
+  "categories": [{ "categoryId": {{categoryId}}, "amount": "500.00" }]
+}
+
+### List budgets
+GET {{baseUrl}}/budgets?spaceId={{spaceId}}&year=2026&page=1&limit=10
+Authorization: Bearer {{token}}
+
+### View category limits and actual spending
+GET {{baseUrl}}/budgets/{{budgetId}}
+Authorization: Bearer {{token}}
+
+### Replace category limits
+PATCH {{baseUrl}}/budgets/{{budgetId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "categories": [{ "categoryId": {{categoryId}}, "amount": "650.50" }]
+}
+
+### Clear category limits
+PATCH {{baseUrl}}/budgets/{{budgetId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "categories": [] }

@@ -28,3 +28,8 @@ export type BudgetUpdate = Updateable<BudgetsTable>;
 export type BudgetCategory = Selectable<BudgetCategoriesTable>;
 export type NewBudgetCategory = Insertable<BudgetCategoriesTable>;
 export type BudgetCategoryUpdate = Updateable<BudgetCategoriesTable>;
+
+export type BudgetFilter = {
+  month?: number;
+  year?: number;
+};
