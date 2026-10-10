@@ -1,0 +1,55 @@
+@baseUrl = http://localhost:3000/api
+@token = replace-with-access-token
+@spaceId = 1
+@goalId = 1
+
+### Create goal
+POST {{baseUrl}}/savings
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "spaceId": {{spaceId}},
+  "name": "Emergency fund",
+  "targetAmount": "1000.00",
+  "targetDate": "2027-01-01"
+}
+
+### List goals
+GET {{baseUrl}}/savings?spaceId={{spaceId}}&page=1&limit=10
+Authorization: Bearer {{token}}
+
+### Goal and derived balance
+GET {{baseUrl}}/savings/{{goalId}}
+Authorization: Bearer {{token}}
+
+### Update goal
+PATCH {{baseUrl}}/savings/{{goalId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "targetAmount": "1500.00",
+  "targetDate": null
+}
+
+### Contribution
+POST {{baseUrl}}/savings/{{goalId}}/transactions
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "type": "contribution",
+  "amount": "100.10",
+  "description": "Monthly savings"
+}
+
+### Withdrawal (409 if amount exceeds balance)
+POST {{baseUrl}}/savings/{{goalId}}/transactions
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "type": "withdrawal",
+  "amount": "10.00"
+}

@@ -138,12 +138,26 @@
 
 ## Savings Goals
 
-- [ ] Create savings goal
-- [ ] View savings goal
-- [ ] Update savings goal
-- [ ] Add contribution
-- [ ] Record withdrawal
-- [ ] View goal progress
+- [x] Create savings goal
+  - [x] `POST /api/savings` with `spaceId`, `name`, `targetAmount`, and optional nullable `targetDate`.
+- [x] List savings goals
+  - [x] `GET /api/savings?spaceId=:spaceId` with bounded pagination.
+- [x] View savings goal
+  - [x] `GET /api/savings/:id`.
+- [x] Update savings goal
+  - [x] `PATCH /api/savings/:id` with `name`, `targetAmount`, or `targetDate`.
+  - Setting `targetDate` to `null` clears it; the goal stays in its original space.
+- [x] Add contribution
+  - [x] `POST /api/savings/:id/transactions` with `type: contribution` and decimal-string `amount`.
+- [x] Record withdrawal
+  - [x] Same transaction endpoint with `type: withdrawal`.
+  - Withdrawals exceeding the accumulated balance return `409 Conflict`.
+  - Contributions and withdrawals lock the goal within a database transaction to serialize balance checks.
+- [x] View goal progress
+  - Goal details include `balance`, derived as contributions minus withdrawals using exact decimals.
+  - All endpoints use authentication, space membership checks, Zod validation, and the existing response envelope.
+  - Savings transactions accept optional `date` (defaults to the database current date) and nullable `description`.
+  - Supporting layers: savings routes, controller, service, schema, repository, Jest tests, and `src/tests/http/savings.http`.
 
 ## Dashboard
 

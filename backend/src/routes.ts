@@ -5,6 +5,7 @@ import categoryRoutes from './modules/categories/category.routes.js';
 import spaceRoutes from './modules/spaces/space.routes.js';
 import transactionRoutes from './modules/transactions/transaction.routes.js';
 import budgetRoutes from './modules/budgets/budget.routes.js';
+import savingsRoutes from './modules/savings/savings.routes.js';
 import { errorHandler } from './shared/utils/error-handler.util.js';
 
 export const createRoutes = (app: express.Router) => {
@@ -14,6 +15,7 @@ export const createRoutes = (app: express.Router) => {
   app.use('/api/spaces', spaceRoutes);
   app.use('/api/transactions', transactionRoutes);
   app.use('/api/budgets', budgetRoutes);
+  app.use('/api/savings', savingsRoutes);
 
   app.use(errorHandler);
 };
