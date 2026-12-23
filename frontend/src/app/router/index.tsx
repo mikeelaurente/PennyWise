@@ -13,6 +13,11 @@ import TransactionsPage from '../features/transactions/pages/TransactionsPage';
 import AnalyticsPage from '../features/analytics/pages/AnalyticsPage';
 import SettingsPage from '../features/settings/pages/SettingsPage';
 import ShowcasePage from '../features/showcase/pages/ShowcasePage';
+import { 
+  SpacesListPage, 
+  CreateSpacePage, 
+  SpaceDetailsPage 
+} from '../features/spaces';
 import { Icon } from '../shared/components';
 
 function DashboardPage() {
@@ -191,6 +196,9 @@ export function AppRouter() {
         <Route element={<ProtectedRoute />}>
           <Route path="/app" element={<AppLayout />}>
             <Route index element={<DashboardPage />} />
+            <Route path="spaces" element={<SpacesListPage />} />
+            <Route path="spaces/create" element={<CreateSpacePage />} />
+            <Route path="spaces/:id" element={<SpaceDetailsPage />} />
             <Route path="accounts" element={<AccountsPage />} />
             <Route path="budgets" element={<BudgetsPage />} />
             <Route path="categories" element={<CategoriesPage />} />

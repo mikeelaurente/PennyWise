@@ -18,6 +18,7 @@ interface SidebarProps {
 
 const NAVIGATION_ITEMS = [
   { path: '/app', label: 'Dashboard', icon: 'dashboard' as const },
+  { path: '/app/spaces', label: 'Spaces', icon: 'user' as const },
   { path: '/app/accounts', label: 'Accounts', icon: 'accounts' as const },
   {
     path: '/app/transactions',
@@ -116,10 +117,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 ))}
               </div>
               <div className="px-[16px] py-[12px] border-t border-[#E5E7EB]">
-                <button className="w-full text-left flex items-center text-[#16A34A] hover:text-[#15803D] font-medium text-[14px]">
+                <NavLink
+                  to="/app/spaces/create"
+                  className="w-full text-left flex items-center text-[#16A34A] hover:text-[#15803D] font-medium text-[14px]"
+                >
                   <Icon name="plus" size={16} className="mr-[8px]" />
                   Create Space
-                </button>
+                </NavLink>
               </div>
             </div>
           )}
