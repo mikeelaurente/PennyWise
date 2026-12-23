@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
+import { Button, Input, Card } from '../../../shared/components';
 import apiClient from '../../../shared/api/apiClient';
 import { useAuthStore } from '../store/useAuthStore';
 import type { BackendAuthResponse } from '../types';
@@ -17,83 +18,110 @@ function LoginPage() {
     setError('');
     setLoading(true);
 
-    const response = await apiClient<BackendAuthResponse>('/auth/login', {
-      method: 'POST',
-      body: { email, password },
-    });
+    try {
+      const response = await apiClient<BackendAuthResponse>('/auth/login', {
+        method: 'POST',
+        body: { email, password },
+      });
 
-    setLoading(false);
-
-    if (response.status === 'success' && response.data) {
-      const { user, accessToken, refreshToken } = response.data;
-      setAuth(
-        {
-          id: String(user.id),
-          name: user.name,
-          email: user.email,
-        },
-        accessToken,
-        refreshToken,
-      );
-      navigate('/app');
-    } else {
-      setError(response.message || 'Login failed');
+      if (response.status === 'success' && response.data) {
+        const { user, accessToken, refreshToken } = response.data;
+        setAuth(
+          {
+            id: String(user.id),
+            name: user.name,
+            email: user.email,
+          },
+          accessToken,
+          refreshToken,
+        );
+        navigate('/app');
+      } else {
+        setError(response.message || 'Login failed. Please try again.');
+      }
+    } catch {
+      setError('An error occurred. Please try again.');
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50">
-      <div className="max-w-md w-full bg-white p-8 rounded shadow">
-        <h1 className="text-2xl font-bold mb-6 text-center">PennyWise</h1>
-
-        {error && (
-          <div className="mb-4 p-3 bg-red-100 text-red-700 rounded text-sm">
-            {error}
-          </div>
-        )}
-
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label className="block text-sm font-medium mb-1">Email</label>
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-              className="w-full px-3 py-2 border rounded text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-              placeholder="you@example.com"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium mb-1">Password</label>
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-              className="w-full px-3 py-2 border rounded text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-              placeholder="••••••••"
-            />
-          </div>
-
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full bg-blue-600 text-white py-2 rounded font-medium hover:bg-blue-700 disabled:bg-gray-400"
-          >
-            {loading ? 'Logging in...' : 'Login'}
-          </button>
-        </form>
-
-        <div className="mt-4 text-center text-sm">
-          <p>
-            Don't have an account?{' '}
-            <Link to="/register" className="text-blue-600 hover:underline">
-              Register here
-            </Link>
+    <div className="min-h-screen flex flex-col items-center justify-center bg-bg px-sm md:px-0">
+      <div className="w-full max-w-md space-y-lg">
+        {/* Logo */}
+        <div className="text-center">
+          <h1 className="text-page-title text-primary font-bold">PennyWise</h1>
+          <p className="text-secondary text-text-muted mt-sm">
+            Personal & Shared Finance Tracker
           </p>
         </div>
+
+        {/* Login Card */}
+        <Card>
+          <div className="space-y-lg">
+            {error && (
+              <div className="p-md bg-expense/10 border border-expense/20 rounded-sm text-expense text-body">
+                {error}
+              </div>
+            )}
+
+            <div>
+              <h2 className="text-section-title text-text mb-md">Sign In</h2>
+              <p className="text-secondary text-text-muted">
+                Welcome back! Please sign in to your account.
+              </p>
+            </div>
+
+            <form onSubmit={handleSubmit} className="space-y-lg">
+              <Input
+                label="Email Address"
+                type="email"
+                placeholder="you@example.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                disabled={loading}
+                required
+              />
+
+              <Input
+                label="Password"
+                type="password"
+                placeholder="••••••••"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                disabled={loading}
+                required
+              />
+
+              <Button
+                type="submit"
+                isLoading={loading}
+                disabled={loading || !email || !password}
+                className="w-full"
+              >
+                Sign In
+              </Button>
+            </form>
+
+            <div className="pt-md border-t border-border">
+              <p className="text-secondary text-text-muted text-center">
+                Don't have an account?{' '}
+                <Link
+                  to="/register"
+                  className="text-primary hover:text-primary-hover font-medium transition-colors"
+                >
+                  Create one
+                </Link>
+              </p>
+            </div>
+          </div>
+        </Card>
+
+        {/* Footer */}
+        <p className="text-caption text-text-muted text-center">
+          © 2026 PennyWise. Keep your finances in check.
+        </p>
       </div>
     </div>
   );

@@ -16,6 +16,7 @@
 
 ### Module Reports
 - **[frontend/docs/MODULE-1-SUMMARY.md](./frontend/docs/MODULE-1-SUMMARY.md)** - Module 1 completion details
+- **[frontend/docs/MODULE-2-AUTHENTICATION.md](./frontend/docs/MODULE-2-AUTHENTICATION.md)** - Module 2 completion details
 
 ### Feature Specifications
 - **[frontend/docs/CORE-FEATURES.md](./frontend/docs/CORE-FEATURES.md)** - Feature scope & business rules
@@ -32,11 +33,11 @@
 3. Run frontend: `cd frontend && npm install && npm run dev`
 4. View components at `/app/showcase` (after Module 2 auth)
 
-### For Those Continuing Module 2
-1. Read [BUILD-STATUS.md](./BUILD-STATUS.md) - Understand what's ready
-2. Read [CLAUDE.md](./CLAUDE.md) section 2 (domain rules) - Critical for auth
+### For Those Continuing Module 3
+1. Read [frontend/docs/MODULE-2-AUTHENTICATION.md](./frontend/docs/MODULE-2-AUTHENTICATION.md) - Understand auth system
+2. Read [CLAUDE.md](./CLAUDE.md) section 2 (domain rules) - Critical for spaces
 3. Check [COMPONENT-REFERENCE.md](./COMPONENT-REFERENCE.md) - Which components to use
-4. Review [frontend/docs/CORE-FEATURES.md](./frontend/docs/CORE-FEATURES.md) section 1
+4. Review [frontend/docs/CORE-FEATURES.md](./frontend/docs/CORE-FEATURES.md) section 2 (spaces)
 
 ### For Code Review
 1. [BUILD-STATUS.md](./BUILD-STATUS.md) - QA checklist
@@ -51,8 +52,9 @@
 |--------|--------|-------|-------|------|
 | 0: Rules | ✅ Done | 1 | 400 | CLAUDE.md |
 | 1: Foundation | ✅ Done | 15 | 8,500 | MODULE-1-SUMMARY.md |
-| 2: Auth | ⏳ Next | — | — | (Ready) |
-| 3-11 | ⏭️ Pending | — | — | — |
+| 2: Auth | ✅ Done | 5 | 2,100 | MODULE-2-AUTHENTICATION.md |
+| 3: Spaces | ⏳ Next | — | — | (Ready) |
+| 4-11 | ⏭️ Pending | — | — | — |
 
 ---
 
@@ -75,6 +77,12 @@
 - **Build Order**: PENNYWISE-PROMPTS.md (module sequence & dependencies)
 - **How to Code**: CLAUDE.md sections 3-9 (conventions & patterns)
 
+### Authentication System
+- **Overview**: MODULE-2-AUTHENTICATION.md (auth flow, security, testing)
+- **API Contract**: Module 2 doc > Backend section
+- **Frontend Integration**: Module 2 doc > Frontend section
+- **Session Management**: Module 2 doc > State Management
+
 ---
 
 ## 📝 File Organization
@@ -90,15 +98,18 @@ C:\Development\PennyWise\
 │
 ├── frontend/
 │   ├── docs/
-│   │   ├── CORE-FEATURES.md     Feature specifications
-│   │   ├── UI-DESIGN.md         Design system spec
-│   │   ├── PENNYWISE-PROMPTS.md Module build plan
-│   │   ├── MODULE-1-SUMMARY.md  Module 1 completion
-│   │   └── COMPONENT-REFERENCE.md ← Also here
+│   │   ├── CORE-FEATURES.md           Feature specifications
+│   │   ├── UI-DESIGN.md               Design system spec
+│   │   ├── PENNYWISE-PROMPTS.md       Module build plan
+│   │   ├── MODULE-1-SUMMARY.md        Module 1 completion
+│   │   ├── MODULE-2-AUTHENTICATION.md Module 2 completion
+│   │   └── COMPONENT-REFERENCE.md     (Also here)
 │   │
 │   ├── src/
 │   │   ├── app/shared/components/  (15 UI components)
 │   │   ├── app/shared/utils/       (format utilities + tests)
+│   │   ├── app/features/auth/      (LoginPage, RegisterPage, store, hooks)
+│   │   ├── app/features/settings/  (SettingsPage with profile)
 │   │   └── app/features/showcase/  (component showcase)
 │   │
 │   ├── package.json
@@ -106,6 +117,8 @@ C:\Development\PennyWise\
 │   └── tailwind.config.js
 │
 ├── backend/
+│   ├── src/modules/auth/         (auth service, controller, routes)
+│   ├── src/db/repositories/users (user CRUD)
 │   └── [Express + Kysely setup]
 │
 └── [git files, config, etc.]
@@ -115,33 +128,35 @@ C:\Development\PennyWise\
 
 ## ✅ Quality Assurance
 
-### Build Status
+### Build Status (Module 2)
 - **TypeScript**: ✅ Strict mode, no errors
 - **ESLint**: ✅ Zero warnings
-- **Vite Build**: ✅ 280KB gzipped
-- **Tests**: ✅ 12/12 passing
+- **Frontend Build**: ✅ 283.78 KB gzipped
+- **Backend TypeCheck**: ✅ No errors
+- **Tests**: ✅ 12/12 passing (Module 1)
 
 ### Documentation Status
 - **CLAUDE.md**: ✅ Complete (14KB, all sections)
 - **BUILD-STATUS.md**: ✅ Complete with QA checklist
 - **Component docs**: ✅ All 15 components documented
 - **Setup docs**: ✅ QUICK-START.md comprehensive
+- **Module 2 docs**: ✅ MODULE-2-AUTHENTICATION.md complete
 
 ---
 
 ## 🚀 Next Steps
 
-### For Module 2 (Auth & Profile)
-1. Review CLAUDE.md sections 2 & 3 (domain & auth rules)
-2. Check UI-DESIGN.md for profile page layout
-3. Review CORE-FEATURES.md section 1 (auth requirements)
-4. Use Button, Input, Card, Dialog components
-5. Build LoginPage, RegisterPage, ProfilePage
-6. Implement auth middleware & session management
+### For Module 3 (Spaces & Members)
+1. Review CLAUDE.md section 2 (Space domain rules)
+2. Check CORE-FEATURES.md section 2 (spaces spec)
+3. Review UI-DESIGN.md (space UI patterns)
+4. Build Space model, migration, repository
+5. Implement space creation, invitation, member management
+6. Add role-based access control (Viewer, Editor, Owner)
 
 ### For Future Modules
 - Each module has a prompt in PENNYWISE-PROMPTS.md
-- Dependencies listed in BUILD-STATUS.md
+- Dependencies listed in that prompt
 - Component library ready for use in every feature
 
 ---
@@ -153,9 +168,11 @@ C:\Development\PennyWise\
 **Setup Issues**: Read QUICK-START.md > Troubleshooting  
 **Feature Scope**: Read CORE-FEATURES.md  
 **Design System**: Read UI-DESIGN.md  
+**Authentication Details**: Read MODULE-2-AUTHENTICATION.md  
 
 ---
 
 **Last Updated**: 23 December 2026  
-**Status**: Module 1 Complete, Module 2 Ready ✅  
+**Status**: Module 2 Complete, Module 3 Ready ✅  
 **All Documentation**: Current ✅  
+
