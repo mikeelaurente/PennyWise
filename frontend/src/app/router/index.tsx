@@ -12,6 +12,7 @@ import SavingsPage from '../features/savings/pages/SavingsPage';
 import TransactionsPage from '../features/transactions/pages/TransactionsPage';
 import AnalyticsPage from '../features/analytics/pages/AnalyticsPage';
 import SettingsPage from '../features/settings/pages/SettingsPage';
+import ShowcasePage from '../features/showcase/pages/ShowcasePage';
 import { Icon } from '../shared/components';
 
 function DashboardPage() {
@@ -197,6 +198,7 @@ export function AppRouter() {
             <Route path="transactions" element={<TransactionsPage />} />
             <Route path="analytics" element={<AnalyticsPage />} />
             <Route path="settings" element={<SettingsPage />} />
+            <Route path="showcase" element={<ShowcasePage />} />
           </Route>
         </Route>
       </Routes>
