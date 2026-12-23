@@ -5,11 +5,19 @@ import { PublicOnlyRoute } from '../features/auth/components/PublicOnlyRoute';
 import LoginPage from '../features/auth/pages/LoginPage';
 import RegisterPage from '../features/auth/pages/RegisterPage';
 import AppLayout from '../layouts/AppLayout';
-import AccountsPage from '../features/accounts/pages/AccountsPage';
-import BudgetsPage from '../features/budgets/pages/BudgetsPage';
-import CategoriesPage from '../features/categories/pages/CategoriesPage';
+import {
+  BudgetsPage,
+  CreateBudgetPage,
+  BudgetDetailsPage,
+} from '../features/budgets';
+import {
+  CategoriesPage,
+  CreateCategoryPage,
+} from '../features/categories';
 import SavingsPage from '../features/savings/pages/SavingsPage';
 import TransactionsPage from '../features/transactions/pages/TransactionsPage';
+import CreateTransactionPage from '../features/transactions/pages/CreateTransactionPage';
+import EditTransactionPage from '../features/transactions/pages/EditTransactionPage';
 import AnalyticsPage from '../features/analytics/pages/AnalyticsPage';
 import SettingsPage from '../features/settings/pages/SettingsPage';
 import ShowcasePage from '../features/showcase/pages/ShowcasePage';
@@ -18,6 +26,11 @@ import {
   CreateSpacePage, 
   SpaceDetailsPage 
 } from '../features/spaces';
+import {
+  AccountsListPage,
+  CreateAccountPage,
+  AccountDetailsPage,
+} from '../features/accounts';
 import { Icon } from '../shared/components';
 
 function DashboardPage() {
@@ -199,11 +212,18 @@ export function AppRouter() {
             <Route path="spaces" element={<SpacesListPage />} />
             <Route path="spaces/create" element={<CreateSpacePage />} />
             <Route path="spaces/:id" element={<SpaceDetailsPage />} />
-            <Route path="accounts" element={<AccountsPage />} />
-            <Route path="budgets" element={<BudgetsPage />} />
+            <Route path="accounts" element={<AccountsListPage />} />
+            <Route path="accounts/create" element={<CreateAccountPage />} />
+            <Route path="accounts/:id" element={<AccountDetailsPage />} />
             <Route path="categories" element={<CategoriesPage />} />
-            <Route path="savings" element={<SavingsPage />} />
+            <Route path="categories/new" element={<CreateCategoryPage />} />
+            <Route path="budgets" element={<BudgetsPage />} />
+            <Route path="budgets/new" element={<CreateBudgetPage />} />
+            <Route path="budgets/:id" element={<BudgetDetailsPage />} />
             <Route path="transactions" element={<TransactionsPage />} />
+            <Route path="transactions/new" element={<CreateTransactionPage />} />
+            <Route path="transactions/:id/edit" element={<EditTransactionPage />} />
+            <Route path="savings" element={<SavingsPage />} />
             <Route path="analytics" element={<AnalyticsPage />} />
             <Route path="settings" element={<SettingsPage />} />
             <Route path="showcase" element={<ShowcasePage />} />
